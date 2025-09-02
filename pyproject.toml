@@ -1,0 +1,20 @@
+[project]
+name = "task"
+version = "0.1.0"
+description = "Task application for agent-based decision making"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pip>=25.2",
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+    "python-dotenv>=1.0.0",
+    "qdrant-client>=1.6.0",
+    "sentence-transformers>=2.2.0",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=7.0.0",
+]
+

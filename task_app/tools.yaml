@@ -1,0 +1,28 @@
+sources:
+  my-pg-source:
+    kind: postgres
+    host: 127.0.0.1
+    port: 5432
+    user: postgres
+    password: minirag
+    database: adk
+
+tools:
+  get-customer-profile:
+    kind: postgres-sql
+    source: my-pg-source
+    description: Retrieve and normalize customer profile by customer ID.
+    parameters:
+      - name: customer_id
+        type: integer
+        description: The customer ID to retrieve the profile.
+    statement: |
+      SELECT customer_id, age, country, kyc_verified, credit_score, income_bracket,
+             existing_products, risk_flags, last_12mo_spend, customer_segment, trace
+      FROM customers
+      WHERE customer_id = $1
+      LIMIT 1;
+
+toolsets:
+  my-toolset:
+    - get-customer-profile
